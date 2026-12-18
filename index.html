@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav Solanki — Personal Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Scroll Progress Indicator -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-monogram">GS</span>
+        <span class="brand-text">Gaurav Solanki</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#advocacy" class="nav-link">Consumer Court</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm magnetic-btn">Connect</a>
+        <button id="mobile-nav-btn" class="icon-btn mobile-only" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Aurora Blobs + Interactive Constellation Canvas -->
+  <section id="top" class="hero-section">
+    <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
+    <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="container hero-content">
+      <div class="hero-badge reveal" style="--delay:0">
+        <span class="pulse-dot"></span>
+        <span>First-Year BBA Student · Jai Hind College</span>
+      </div>
+
+      <h1 class="hero-title shimmer-heading reveal" style="--delay:1">
+        Gaurav Solanki
+      </h1>
+
+      <div class="hero-rotator reveal" style="--delay:2">
+        <span class="rotator-prefix">Focused on</span>
+        <span id="role-rotator" class="rotator-word">Finance &amp; Analytical Thinking</span>
+        <span class="cursor-blink" aria-hidden="true">|</span>
+      </div>
+
+      <p class="hero-bio reveal" style="--delay:3">
+        Consistent academic performer since primary school with a strong interest in finance,
+        numerical reasoning, and real-world problem-solving—from UCMAS Level 8 mental arithmetic
+        and college committees to actively fighting a case in Consumer Court.
+      </p>
+
+      <div class="hero-cta reveal" style="--delay:4">
+        <a href="#achievements" class="btn btn-primary magnetic-btn">Explore Achievements</a>
+        <a href="#advocacy" class="btn btn-secondary magnetic-btn">Consumer Court Case</a>
+        <a href="#math-challenge" class="btn btn-ghost">Try Mental Math Sprint →</a>
+      </div>
+
+      <!-- Animated 3D Tilt Stat Counters -->
+      <div class="hero-stats reveal" style="--delay:5">
+        <div class="stat-pill spotlight-card tilt-card">
+          <div class="stat-num tabular-nums" data-count="79" data-suffix="%">0%</div>
+          <div class="stat-label">SSC Score</div>
+        </div>
+        <div class="stat-pill spotlight-card tilt-card">
+          <div class="stat-num tabular-nums" data-count="77.8" data-decimals="1" data-suffix="%">0%</div>
+          <div class="stat-label">HSC Commerce</div>
+        </div>
+        <div class="stat-pill spotlight-card tilt-card">
+          <div class="stat-num tabular-nums" data-count="8" data-suffix=" / 8">0 / 8</div>
+          <div class="stat-label">UCMAS Levels</div>
+        </div>
+        <div class="stat-pill spotlight-card tilt-card">
+          <div class="stat-num tabular-nums" data-count="5" data-suffix=" Langs">0 Langs</div>
+          <div class="stat-label">Multilingual</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Scrolling Highlights Marquee -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-item">BBA · Jai Hind College</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">Fighting a Case in Consumer Court</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">UCMAS Level 8 Graduate</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">LIC Student of the Year</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">MS-CIT Certified</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">SilverZone Math Olympiad</span>
+        <span class="marquee-dot">◆</span>
+      </div>
+      <div class="marquee-group">
+        <span class="marquee-item">BBA · Jai Hind College</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">Fighting a Case in Consumer Court</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">UCMAS Level 8 Graduate</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">LIC Student of the Year</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">MS-CIT Certified</span>
+        <span class="marquee-dot">◆</span>
+        <span class="marquee-item">SilverZone Math Olympiad</span>
+        <span class="marquee-dot">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Profile -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">01 · Profile</span>
+        <h2 class="section-title">Analytical Mindset. Consistent Execution.</h2>
+      </div>
+
+      <div class="about-grid">
+        <article class="card spotlight-card tilt-card reveal" style="--delay:0">
+          <h3 class="card-heading">Academic &amp; Leadership Focus</h3>
+          <p class="body-copy">
+            I am a first-year Bachelor of Business Administration (BBA) student at
+            <strong>Jai Hind College</strong> (2026 – Present) with a strong interest in finance,
+            analytical thinking, and structured problem-solving.
+          </p>
+          <p class="body-copy">
+            Since primary school, I have maintained a steady record across academics, Olympiads,
+            quizzes, and language competitions, and I am eager to collaborate with peers and
+            contribute to college committees while building organisational and leadership skills.
+          </p>
+        </article>
+
+        <article class="card spotlight-card tilt-card reveal" style="--delay:1">
+          <h3 class="card-heading">Quick Snapshot</h3>
+          <ul class="snapshot-list">
+            <li>
+              <span class="snap-label">Current Degree</span>
+              <span class="snap-val">BBA · Jai Hind College</span>
+            </li>
+            <li>
+              <span class="snap-label">Core Interest</span>
+              <span class="snap-val">Finance &amp; Problem-Solving</span>
+            </li>
+            <li>
+              <span class="snap-label">Certification</span>
+              <span class="snap-val">MS-CIT Certified · UCMAS Lv 8</span>
+            </li>
+            <li>
+              <span class="snap-label">Active Pursuit</span>
+              <span class="snap-val highlight-text">Fighting a Consumer Court Case</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Timeline with Animated Progress Line -->
+  <section id="education" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">02 · Education</span>
+        <h2 class="section-title">Academic Timeline</h2>
+      </div>
+
+      <div class="timeline" id="edu-timeline">
+        <div class="timeline-line-bg" aria-hidden="true"></div>
+        <div class="timeline-line-fill" id="timeline-line-fill" aria-hidden="true"></div>
+
+        <article class="timeline-item reveal" style="--delay:0">
+          <div class="timeline-marker active"></div>
+          <div class="card spotlight-card tilt-card timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="year-badge current">2026 – Present</span>
+                <h3 class="card-heading">Bachelor of Business Administration (BBA)</h3>
+                <div class="muted-text">Jai Hind College</div>
+              </div>
+              <span class="status-chip">First-Year Student</span>
+            </div>
+            <p class="body-copy">
+              Focusing on business administration, finance fundamentals, analytical reasoning,
+              and active participation in student collaboration and college committees.
+            </p>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal" style="--delay:1">
+          <div class="timeline-marker"></div>
+          <div class="card spotlight-card tilt-card timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="year-badge">2026</span>
+                <h3 class="card-heading">HSC – Commerce</h3>
+                <div class="muted-text">G.N. Khalsa College of Arts, Science and Commerce</div>
+              </div>
+              <span class="score-chip tabular-nums">77.8%</span>
+            </div>
+            <p class="body-copy">Subjects included Mathematics and French.</p>
+            <div class="score-bar-track" aria-label="HSC score 77.8 percent">
+              <div class="score-bar-fill shimmer-bar" data-width="77.8%"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal" style="--delay:2">
+          <div class="timeline-marker"></div>
+          <div class="card spotlight-card tilt-card timeline-card">
+            <div class="timeline-top">
+              <div>
+                <span class="year-badge">Secondary</span>
+                <h3 class="card-heading">SSC</h3>
+                <div class="muted-text">Modern English School</div>
+              </div>
+              <span class="score-chip tabular-nums">79%</span>
+            </div>
+            <p class="body-copy">Built a strong foundation in mathematics, languages, and competitive academics.</p>
+            <div class="score-bar-track" aria-label="SSC score 79 percent">
+              <div class="score-bar-fill shimmer-bar" data-width="79%"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consumer Court Advocacy Spotlight -->
+  <section id="advocacy" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">03 · Real-World Advocacy</span>
+        <h2 class="section-title">Fighting a Case in Consumer Court</h2>
+      </div>
+
+      <div class="advocacy-card card spotlight-card reveal">
+        <div class="advocacy-header">
+          <div class="advocacy-icon scales-anim" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path class="scales-beam" d="M5 7h14"/><path class="scales-left" d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path class="scales-right" d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M8 21h8"/></svg>
+          </div>
+          <div>
+            <span class="status-chip active-case"><span class="pulse-dot" style="margin-right:6px;"></span>Active Legal Proceeding</span>
+            <h3 class="card-heading" style="margin-top:6px;">Consumer Rights &amp; Self-Advocacy in Practice</h3>
+          </div>
+        </div>
+
+        <p class="body-copy">
+          Alongside my BBA studies, I am actively fighting a case in <strong>Consumer Court</strong>.
+          Navigating a formal legal proceeding has turned classroom concepts—structured argumentation,
+          evidence organisation, written communication, and persistence—into real-world execution.
+        </p>
+
+        <!-- Animated 3-Step Advocacy Flow -->
+        <div class="advocacy-flow">
+          <div class="flow-step">
+            <span class="flow-num">01</span>
+            <span class="flow-lbl">Case Filing &amp; Records</span>
+          </div>
+          <div class="flow-connector"><span class="flow-pulse"></span></div>
+          <div class="flow-step active">
+            <span class="flow-num">02</span>
+            <span class="flow-lbl">Active Hearings &amp; Arguments</span>
+          </div>
+          <div class="flow-connector"><span class="flow-pulse"></span></div>
+          <div class="flow-step">
+            <span class="flow-num">03</span>
+            <span class="flow-lbl">Consumer Justice</span>
+          </div>
+        </div>
+
+        <div class="advocacy-tabs" role="tablist" aria-label="Consumer court skills">
+          <button class="tab-btn active" data-tab="evidence" role="tab" aria-selected="true">Documentation &amp; Evidence</button>
+          <button class="tab-btn" data-tab="reasoning" role="tab" aria-selected="false">Analytical Reasoning</button>
+          <button class="tab-btn" data-tab="resilience" role="tab" aria-selected="false">Persistence &amp; Advocacy</button>
+        </div>
+
+        <div id="advocacy-tab-panel" class="advocacy-panel">
+          <p>
+            Organizing chronological records, correspondence, invoices, and formal written submissions
+            with accuracy and attention to detail.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards, Competitions & Interactive Mental Math Sprint -->
+  <section id="achievements" class="section section-alt">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div>
+          <span class="section-eyebrow">04 · Recognition &amp; Competitions</span>
+          <h2 class="section-title">Awards &amp; Competition Record</h2>
+        </div>
+        <div class="filter-pills" id="achievement-filters" role="group" aria-label="Filter achievements">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="award">Major Awards</button>
+          <button class="pill" data-filter="math">Math &amp; Quiz</button>
+          <button class="pill" data-filter="creative">Language &amp; Arts</button>
+        </div>
+      </div>
+
+      <div id="achievements-grid" class="achievements-grid"></div>
+
+      <!-- Interactive UCMAS Mental Arithmetic Mini-Game with SVG Ring Timer -->
+      <div id="math-challenge" class="card math-game-card spotlight-card reveal">
+        <div class="math-game-top">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:4px;">Interactive Demo · Inspired by UCMAS Level 8</span>
+            <h3 class="card-heading">30-Second Mental Arithmetic Sprint</h3>
+            <p class="muted-text" style="margin:4px 0 0;">
+              I completed all eight levels of the UCMAS Mental Arithmetic Programme. Test your speed below!
+            </p>
+          </div>
+          <div class="math-scoreboard tabular-nums">
+            <div class="score-box">
+              <span class="score-lbl">Score</span>
+              <strong id="math-score">0</strong>
+            </div>
+            <div class="score-box">
+              <span class="score-lbl">Streak</span>
+              <strong id="math-streak">0</strong>
+            </div>
+            <div class="timer-ring-box">
+              <svg class="timer-ring-svg" width="56" height="56" viewBox="0 0 56 56">
+                <circle cx="28" cy="28" r="23" fill="none" stroke="var(--border)" stroke-width="4" />
+                <circle id="timer-ring-arc" cx="28" cy="28" r="23" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="0" transform="rotate(-90 28 28)" />
+              </svg>
+              <strong id="math-timer" class="timer-ring-text">30s</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="math-arena" class="math-arena">
+          <div id="math-prompt" class="math-prompt tabular-nums">Press Start to Begin</div>
+          <form id="math-form" class="math-input-row">
+            <input type="number" id="math-answer" placeholder="Answer..." disabled autocomplete="off" />
+            <button type="submit" id="math-submit-btn" class="btn btn-secondary" disabled>Check</button>
+            <button type="button" id="math-start-btn" class="btn btn-primary magnetic-btn">Start Sprint</button>
+          </form>
+          <div id="math-feedback" class="math-feedback muted-text">Solve as many mental math problems as you can in 30 seconds.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills, Certifications & Interactive Language Explorer -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">05 · Capabilities</span>
+        <h2 class="section-title">Skills, Certifications &amp; Languages</h2>
+      </div>
+
+      <div class="skills-layout">
+        <article class="card spotlight-card tilt-card reveal" style="--delay:0">
+          <h3 class="card-heading">Core Strengths</h3>
+          <div class="chip-cloud">
+            <span class="skill-chip float-chip" style="--f:0">Numerical Reasoning</span>
+            <span class="skill-chip float-chip" style="--f:1">Mental Arithmetic</span>
+            <span class="skill-chip float-chip" style="--f:2">Problem-Solving</span>
+            <span class="skill-chip float-chip" style="--f:3">Analytical Thinking</span>
+            <span class="skill-chip float-chip" style="--f:4">Team Collaboration</span>
+            <span class="skill-chip float-chip" style="--f:5">Communication</span>
+            <span class="skill-chip float-chip" style="--f:6">Willingness to Learn</span>
+          </div>
+        </article>
+
+        <article class="card spotlight-card tilt-card reveal" style="--delay:1">
+          <h3 class="card-heading">Computer Skills &amp; Certification</h3>
+          <div class="cert-box">
+            <div class="cert-badge">CERTIFIED</div>
+            <div>
+              <div class="font-medium">MS-CIT (Maharashtra State Certificate in IT)</div>
+              <div class="muted-text">Certified · Basic computer literacy &amp; productivity workflows</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card spotlight-card tilt-card reveal" style="--delay:2">
+          <h3 class="card-heading">Languages <span class="muted-text" style="font-weight:400;">(Click to inspect)</span></h3>
+          <div class="lang-pills" id="lang-pills">
+            <button class="lang-btn active" data-lang="English" data-level="Fluent — Academic, professional writing, spell bees, quizzes, and formal communication">English</button>
+            <button class="lang-btn" data-lang="Marathi" data-level="Proficient — Spell bees, reading competitions, and everyday communication">Marathi</button>
+            <button class="lang-btn" data-lang="Hindi" data-level="Basic — Conversational understanding and school competition participation">Hindi (basic)</button>
+            <button class="lang-btn" data-lang="French" data-level="School-level — Studied through HSC Commerce (2026)">French (school-level)</button>
+            <button class="lang-btn" data-lang="Sanskrit" data-level="School-level — Foundation plus Chinmaya Geeta Chanting Competition">Sanskrit (school-level)</button>
+          </div>
+          <div id="lang-detail" class="lang-detail">
+            <strong>English:</strong> Fluent — Academic, professional writing, spell bees, quizzes, and formal communication
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="contact-card card spotlight-card reveal">
+        <div class="contact-info">
+          <span class="section-eyebrow">06 · Contact</span>
+          <h2 class="section-title" style="margin-bottom:10px;">Let's Connect</h2>
+          <p class="body-copy">
+            Open to college committee roles, finance discussions, collaborative projects, and learning opportunities.
+          </p>
+
+          <div class="contact-methods">
+            <button class="contact-pill" data-copy="8169945022" title="Click to copy phone number">
+              <span class="contact-lbl">Phone</span>
+              <strong class="tabular-nums">8169945022</strong>
+              <span class="copy-tag">Copy</span>
+            </button>
+            <button class="contact-pill" data-copy="gauravsolanki6999@gmail.com" title="Click to copy email">
+              <span class="contact-lbl">Email</span>
+              <strong>gauravsolanki6999@gmail.com</strong>
+              <span class="copy-tag">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form">
+          <div class="form-group">
+            <label for="c-name">Your Name</label>
+            <input type="text" id="c-name" required placeholder="Recruiter / Peer / Faculty" />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Your Email</label>
+            <input type="email" id="c-email" required placeholder="name@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" rows="3" required placeholder="Write a quick note for Gaurav..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full magnetic-btn">Send Note</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Gaurav Solanki · Jai Hind College</span>
+      <span class="muted-text">Built with interactive HTML, CSS &amp; JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Pill -->
+  <a href="#top" id="back-to-top" class="back-to-top" aria-label="Back to top">↑ Top</a>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
